@@ -1,0 +1,15 @@
+{
+  "id": "9ec29b09-54f8-4501-9cc3-edb33747ea8a",
+  "name": "Compact Tabs",
+  "description": "Makes vertical tabs denser — configurable height, font size, and spacing.",
+  "homepage": "https://github.com/fragrusti/zen-compact-tabs",
+  "style": "https://raw.githubusercontent.com/fragrusti/zen-compact-tabs/main/chrome.css",
+  "readme": "https://raw.githubusercontent.com/fragrusti/zen-compact-tabs/main/readme.md",
+  "image": "https://raw.githubusercontent.com/fragrusti/zen-compact-tabs/main/image.png",
+  "author": "fragrusti",
+  "version": "1.0.0",
+  "tags": ["tabs"],
+  "createdAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "preferences": "https://raw.githubusercontent.com/fragrusti/zen-compact-tabs/main/preferences.json"
+}
