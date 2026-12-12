@@ -4,14 +4,14 @@
  */
 @media (-moz-pref("zen.tabs.vertical")) {
 
-  /* ── Default values (applied when no preference is set) ── */
+  /* ── Default values ── */
   :root {
     --compact-tabs-height: 28px;
     --compact-tabs-font-size: 11px;
     --compact-tabs-gap: 1px;
   }
 
-  /* ── Tab height ── */
+  /* ── Tab height preference ── */
   @media (-moz-pref("uc.compact-tabs.height", "compact")) {
     :root { --compact-tabs-height: 24px; }
   }
@@ -22,7 +22,7 @@
     :root { --compact-tabs-height: 34px; }
   }
 
-  /* ── Font size ── */
+  /* ── Font size preference ── */
   @media (-moz-pref("uc.compact-tabs.font-size", "small")) {
     :root { --compact-tabs-font-size: 10px; }
   }
@@ -33,7 +33,7 @@
     :root { --compact-tabs-font-size: 12px; }
   }
 
-  /* ── Gap between tabs ── */
+  /* ── Spacing preference ── */
   @media (-moz-pref("uc.compact-tabs.spacing", "none")) {
     :root { --compact-tabs-gap: 0px; }
   }
@@ -47,44 +47,74 @@
     :root { --compact-tabs-gap: 6px; }
   }
 
-  /* ── Apply to regular tabs ── */
+  /* ── Regular tabs ── */
+
+  /* Outer tab: lock height and clip anything that overflows (incl. ::after highlights) */
   .tabbrowser-tab:not([zen-essential]) {
     height: var(--compact-tabs-height) !important;
+    min-height: var(--compact-tabs-height) !important;
+    max-height: var(--compact-tabs-height) !important;
+    overflow: clip !important;
   }
 
-  .tabbrowser-tab:not([zen-essential]) .tab-stack,
+  /* Inner stack: same lock + clip so the XUL stack doesn't grow beyond it */
+  .tabbrowser-tab:not([zen-essential]) .tab-stack {
+    height: var(--compact-tabs-height) !important;
+    min-height: 0 !important;
+    max-height: var(--compact-tabs-height) !important;
+    overflow: clip !important;
+  }
+
+  /* Background layer: constrain so ::after highlight is sized correctly */
   .tabbrowser-tab:not([zen-essential]) .tab-background {
     height: var(--compact-tabs-height) !important;
+    min-height: 0 !important;
   }
 
+  /* Content row: zero padding and match height */
   .tabbrowser-tab:not([zen-essential]) .tab-content {
-    padding-block: 0 !important;
     height: var(--compact-tabs-height) !important;
+    min-height: 0 !important;
+    padding-block: 0 !important;
   }
 
+  /* Font size */
   .tab-label,
   .tab-text {
     font-size: var(--compact-tabs-font-size) !important;
   }
 
+  /* Gap */
   .zen-workspace-normal-tabs-section {
     gap: var(--compact-tabs-gap) !important;
   }
 
-  /* ── Apply to pinned tabs (SuperPins-compatible) ── */
+  /* ── Pinned tabs (SuperPins-compatible, opt-out via checkbox) ── */
   @media not (-moz-pref("uc.compact-tabs.exclude-pinned")) {
+
     .zen-workspace-pinned-tabs-section .tabbrowser-tab:not([zen-essential]) {
       height: var(--compact-tabs-height) !important;
+      min-height: var(--compact-tabs-height) !important;
+      max-height: var(--compact-tabs-height) !important;
+      overflow: clip !important;
     }
 
-    .zen-workspace-pinned-tabs-section .tabbrowser-tab:not([zen-essential]) .tab-stack,
+    .zen-workspace-pinned-tabs-section .tabbrowser-tab:not([zen-essential]) .tab-stack {
+      height: var(--compact-tabs-height) !important;
+      min-height: 0 !important;
+      max-height: var(--compact-tabs-height) !important;
+      overflow: clip !important;
+    }
+
     .zen-workspace-pinned-tabs-section .tabbrowser-tab:not([zen-essential]) .tab-background {
       height: var(--compact-tabs-height) !important;
+      min-height: 0 !important;
     }
 
     .zen-workspace-pinned-tabs-section .tabbrowser-tab:not([zen-essential]) .tab-content {
-      padding-block: 0 !important;
       height: var(--compact-tabs-height) !important;
+      min-height: 0 !important;
+      padding-block: 0 !important;
     }
 
     .zen-workspace-pinned-tabs-section {
