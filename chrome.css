@@ -49,12 +49,17 @@
 
   /* ── Apply to regular tabs ── */
   .tabbrowser-tab:not([zen-essential]) {
-    min-height: var(--compact-tabs-height) !important;
-    max-height: var(--compact-tabs-height) !important;
+    height: var(--compact-tabs-height) !important;
+  }
+
+  .tabbrowser-tab:not([zen-essential]) .tab-stack,
+  .tabbrowser-tab:not([zen-essential]) .tab-background {
+    height: var(--compact-tabs-height) !important;
   }
 
   .tabbrowser-tab:not([zen-essential]) .tab-content {
     padding-block: 0 !important;
+    height: var(--compact-tabs-height) !important;
   }
 
   .tab-label,
@@ -69,12 +74,17 @@
   /* ── Apply to pinned tabs (SuperPins-compatible) ── */
   @media not (-moz-pref("uc.compact-tabs.exclude-pinned")) {
     .zen-workspace-pinned-tabs-section .tabbrowser-tab:not([zen-essential]) {
-      min-height: var(--compact-tabs-height) !important;
-      max-height: var(--compact-tabs-height) !important;
+      height: var(--compact-tabs-height) !important;
+    }
+
+    .zen-workspace-pinned-tabs-section .tabbrowser-tab:not([zen-essential]) .tab-stack,
+    .zen-workspace-pinned-tabs-section .tabbrowser-tab:not([zen-essential]) .tab-background {
+      height: var(--compact-tabs-height) !important;
     }
 
     .zen-workspace-pinned-tabs-section .tabbrowser-tab:not([zen-essential]) .tab-content {
       padding-block: 0 !important;
+      height: var(--compact-tabs-height) !important;
     }
 
     .zen-workspace-pinned-tabs-section {
