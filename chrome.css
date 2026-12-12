@@ -1,0 +1,86 @@
+/* Compact Tabs for Zen Browser
+ * Reduces vertical tab height, label font size, and spacing.
+ * Configure in Zen Mods settings.
+ */
+@-moz-document url-prefix("chrome:") {
+  @media (-moz-bool-pref: "zen.tabs.vertical") {
+
+    /* ── Default values (applied when no preference is set) ── */
+    :root {
+      --compact-tabs-height: 28px;
+      --compact-tabs-font-size: 11px;
+      --compact-tabs-gap: 1px;
+    }
+
+    /* ── Tab height ── */
+    @media (-moz-pref("uc.compact-tabs.height", "compact")) {
+      :root { --compact-tabs-height: 24px; }
+    }
+    @media (-moz-pref("uc.compact-tabs.height", "normal")) {
+      :root { --compact-tabs-height: 28px; }
+    }
+    @media (-moz-pref("uc.compact-tabs.height", "relaxed")) {
+      :root { --compact-tabs-height: 34px; }
+    }
+
+    /* ── Font size ── */
+    @media (-moz-pref("uc.compact-tabs.font-size", "small")) {
+      :root { --compact-tabs-font-size: 10px; }
+    }
+    @media (-moz-pref("uc.compact-tabs.font-size", "normal")) {
+      :root { --compact-tabs-font-size: 11px; }
+    }
+    @media (-moz-pref("uc.compact-tabs.font-size", "large")) {
+      :root { --compact-tabs-font-size: 12px; }
+    }
+
+    /* ── Gap between tabs ── */
+    @media (-moz-pref("uc.compact-tabs.spacing", "none")) {
+      :root { --compact-tabs-gap: 0px; }
+    }
+    @media (-moz-pref("uc.compact-tabs.spacing", "tight")) {
+      :root { --compact-tabs-gap: 1px; }
+    }
+    @media (-moz-pref("uc.compact-tabs.spacing", "normal")) {
+      :root { --compact-tabs-gap: 3px; }
+    }
+    @media (-moz-pref("uc.compact-tabs.spacing", "relaxed")) {
+      :root { --compact-tabs-gap: 6px; }
+    }
+
+    /* ── Apply to regular tabs ── */
+    .tabbrowser-tab:not([zen-essential]) {
+      min-height: var(--compact-tabs-height) !important;
+      max-height: var(--compact-tabs-height) !important;
+    }
+
+    .tabbrowser-tab:not([zen-essential]) .tab-content {
+      padding-block: 0 !important;
+    }
+
+    .tab-label,
+    .tab-text {
+      font-size: var(--compact-tabs-font-size) !important;
+    }
+
+    .zen-workspace-normal-tabs-section {
+      gap: var(--compact-tabs-gap) !important;
+    }
+
+    /* ── Apply to pinned tabs (SuperPins-compatible) ── */
+    @media not (-moz-bool-pref: "uc.compact-tabs.exclude-pinned") {
+      .zen-workspace-pinned-tabs-section .tabbrowser-tab:not([zen-essential]) {
+        min-height: var(--compact-tabs-height) !important;
+        max-height: var(--compact-tabs-height) !important;
+      }
+
+      .zen-workspace-pinned-tabs-section .tabbrowser-tab:not([zen-essential]) .tab-content {
+        padding-block: 0 !important;
+      }
+
+      .zen-workspace-pinned-tabs-section {
+        gap: var(--compact-tabs-gap) !important;
+      }
+    }
+  }
+}

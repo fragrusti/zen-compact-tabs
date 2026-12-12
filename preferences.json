@@ -1,0 +1,42 @@
+[
+  {
+    "property": "uc.compact-tabs.height",
+    "label": "Tab height",
+    "type": "dropdown",
+    "options": [
+      { "label": "Compact (24px)", "value": "compact" },
+      { "label": "Normal (28px)", "value": "normal" },
+      { "label": "Relaxed (34px)", "value": "relaxed" }
+    ],
+    "defaultValue": "normal"
+  },
+  {
+    "property": "uc.compact-tabs.font-size",
+    "label": "Label font size",
+    "type": "dropdown",
+    "options": [
+      { "label": "Small (10px)", "value": "small" },
+      { "label": "Normal (11px)", "value": "normal" },
+      { "label": "Large (12px)", "value": "large" }
+    ],
+    "defaultValue": "normal"
+  },
+  {
+    "property": "uc.compact-tabs.spacing",
+    "label": "Gap between tabs",
+    "type": "dropdown",
+    "options": [
+      { "label": "None (0px)", "value": "none" },
+      { "label": "Tight (1px)", "value": "tight" },
+      { "label": "Normal (3px)", "value": "normal" },
+      { "label": "Relaxed (6px)", "value": "relaxed" }
+    ],
+    "defaultValue": "tight"
+  },
+  {
+    "property": "uc.compact-tabs.exclude-pinned",
+    "label": "Exclude pinned tabs (keep them at default size)",
+    "type": "checkbox",
+    "defaultValue": false
+  }
+]
